@@ -1,0 +1,561 @@
+.pokedex-wrapper {
+  width: 100vw;
+  height: 100vh;
+  padding: 2vmin;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.scanlines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0) 50%,
+    rgba(0,0,0,0.2) 50%,
+    rgba(0,0,0,0.2)
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.6;
+}
+
+.pokedex-container {
+  width: 100%;
+  max-width: 1600px; /* Aumentado el ancho máximo para dar más espacio a los gráficos */
+  height: 95vh;
+  background-color: var(--pk-red);
+  border-radius: 20px;
+  border: 4px solid #5a0000;
+  box-shadow: 
+    inset 4px 4px 10px rgba(255,255,255,0.3),
+    inset -4px -4px 15px rgba(0,0,0,0.6),
+    0 15px 35px rgba(0,0,0,0.8);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Header */
+.pokedex-header {
+  height: 100px;
+  border-bottom: 6px solid #4a0000;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  background: linear-gradient(180deg, var(--pk-red) 0%, #cc2a00 100%);
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+.sensor-main {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #ddd;
+  border: 4px solid #fff;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 15px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Pokébola pura CSS en lugar de lente azul */
+.pokeball-sensor {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 50%;
+  background: #fff;
+}
+.pk-top {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 50%;
+  background-color: #E3350D;
+  border-bottom: 3px solid #000;
+}
+.pk-bottom {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 50%;
+  background-color: #fff;
+}
+.pk-center {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 18px; height: 18px;
+  background-color: #fff;
+  border: 4px solid #000;
+  border-radius: 50%;
+  z-index: 2;
+  box-shadow: 0 0 8px rgba(0,0,0,0.4);
+  animation: pulse-glow-ball 3s infinite alternate;
+}
+
+@keyframes pulse-glow-ball {
+  0% { box-shadow: 0 0 5px rgba(0, 0, 0, 0.4); }
+  100% { box-shadow: 0 0 15px var(--pk-yellow); background-color: #ffd700; }
+}
+
+.sensor-group {
+  display: flex;
+  gap: 10px;
+  margin-right: auto;
+  align-items: flex-start;
+  height: 100%;
+  padding-top: 20px;
+}
+
+.sensor-mini {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid rgba(0,0,0,0.3);
+  box-shadow: inset -2px -2px 4px rgba(0,0,0,0.5);
+}
+
+.sensor-mini.red { background: var(--pk-red); animation: blink 1s infinite; }
+.sensor-mini.yellow { background: var(--pk-yellow); }
+.sensor-mini.green { background: var(--pk-green); }
+
+.header-title {
+  display: flex;
+  flex-direction: column;
+  margin-right: auto;
+  padding-left: 20px;
+  border-left: 2px solid rgba(0,0,0,0.2);
+}
+
+.header-title h1 {
+  font-size: 24px;
+  color: #fff;
+  text-shadow: 2px 2px 0 #5a0000;
+  letter-spacing: 2px;
+  margin: 0;
+  line-height: 1;
+}
+
+.hud-lines {
+  display: flex;
+  gap: 5px;
+  margin-top: 5px;
+}
+.hud-line {
+  height: 4px;
+  background: var(--pk-yellow);
+  border-radius: 2px;
+}
+.hud-line:nth-child(1) { width: 40px; }
+.hud-line:nth-child(2) { width: 100px; }
+
+.fake-indicators {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-hud);
+  font-size: 12px;
+  background: #000;
+  padding: 8px 12px;
+  border-radius: 5px;
+  border: 2px solid #333;
+  color: var(--pk-cyan);
+  text-shadow: 0 0 5px var(--pk-cyan);
+}
+
+.indicator.online::before {
+  content: '■ '; color: var(--pk-green); animation: blink 1.5s infinite;
+}
+.indicator.signal::before { content: '■ '; color: var(--pk-yellow); }
+
+.music-toggle {
+  background: transparent;
+  border: none;
+  color: var(--pk-cyan);
+  font-family: var(--font-hud);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  outline: none;
+  text-shadow: 0 0 5px var(--pk-cyan);
+}
+
+.music-toggle:hover {
+  color: #fff;
+}
+
+.music-toggle.playing .music-icon {
+  animation: pulse-glow 1s infinite alternate;
+  color: var(--pk-green);
+}
+
+/* Body Expandido (sin el footer) */
+.pokedex-body {
+  flex: 1;
+  display: flex;
+  padding: 20px;
+  padding-bottom: 25px; /* Margen inferior para que no choque con el borde */
+  gap: 20px;
+  background: var(--pk-red);
+}
+
+/* Sidebar */
+.pokedex-sidebar {
+  width: 220px;
+  background: var(--pk-panel-bg);
+  border-radius: 10px;
+  border: 3px solid #000;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+}
+
+.hardware-vent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hardware-vent span {
+  height: 8px;
+  background: #000;
+  border-radius: 4px;
+  border-bottom: 1px solid #333;
+}
+
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.hardware-btn {
+  background: linear-gradient(180deg, #333 0%, #111 100%);
+  border: 2px solid #000;
+  color: #888;
+  padding: 12px;
+  border-radius: 8px;
+  font-family: var(--font-main);
+  font-weight: bold;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 0 #000;
+  transition: all 0.1s;
+}
+
+.hardware-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transform: skewX(-20deg);
+}
+
+.hardware-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #000;
+}
+
+.hardware-btn.active {
+  color: var(--pk-cyan);
+  border-color: var(--pk-cyan);
+  background: linear-gradient(180deg, #1a2a3a 0%, #050a15 100%);
+  text-shadow: 0 0 8px var(--pk-cyan);
+  box-shadow: 0 4px 0 #000, inset 0 0 10px rgba(0, 229, 255, 0.2);
+}
+
+.action-btn {
+  color: var(--pk-green);
+  text-align: center;
+  border-color: #004d1f;
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.action-btn:hover {
+  background: linear-gradient(180deg, #104420 0%, #05150a 100%);
+  border-color: var(--pk-green);
+  text-shadow: 0 0 8px var(--pk-green);
+}
+.sync-icon {
+  font-size: 20px;
+  display: inline-block;
+}
+.sync-icon.spinning {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.barcode-dec {
+  display: flex;
+  height: 40px;
+  gap: 2px;
+  align-items: flex-end;
+  margin-top: auto;
+}
+.barcode-dec .bar { background: var(--pk-red); }
+.barcode-dec .thin { width: 4px; height: 100%; }
+.barcode-dec .thick { width: 10px; height: 100%; }
+
+/* Main Screen */
+.screen-bezel {
+  flex: 1;
+  background: #ccc;
+  border-radius: 15px 15px 15px 15px; /* Bordes simétricos ahora */
+  border: 3px solid #000;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: inset -5px -5px 15px rgba(0,0,0,0.3), inset 5px 5px 15px #fff;
+  position: relative;
+}
+
+.screen-glass {
+  flex: 1;
+  background: var(--pk-screen-bg);
+  border-radius: 10px;
+  border: 4px solid #000;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.9);
+}
+
+.screen-glass::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 40%, rgba(255,255,255,0.02) 100%);
+  pointer-events: none;
+}
+
+.bezel-speakers {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+  margin-left: auto;
+}
+.bezel-speakers .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #333;
+  border-bottom: 2px solid #fff;
+  box-shadow: inset 0 2px 4px #000;
+}
+
+/* Screen Boot Sequence */
+.screen-boot {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-hud);
+  color: var(--pk-green);
+  z-index: 5;
+  background: var(--pk-screen-bg);
+}
+
+.boot-text {
+  font-size: 20px;
+  margin-bottom: 10px;
+  letter-spacing: 3px;
+  animation: blink 1s infinite;
+}
+
+.loader-bar {
+  width: 200px;
+  height: 10px;
+  border: 1px solid var(--pk-green);
+  padding: 2px;
+}
+
+.loader-bar .fill {
+  height: 100%;
+  background: var(--pk-green);
+  width: 0%;
+  animation: load 1.5s forwards;
+}
+
+iframe {
+  position: absolute;
+  top: 0; left: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 2;
+  background: transparent;
+  /* Truco de Fusión Óptica: Desaparece los fondos negros/oscuros de Grafana */
+  mix-blend-mode: screen;
+}
+
+iframe.loaded {
+  opacity: 1;
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: inset -4px -4px 10px rgba(0,0,0,0.5), 0 0 10px var(--pk-cyan); }
+  100% { box-shadow: inset -4px -4px 10px rgba(0,0,0,0.5), 0 0 25px var(--pk-cyan), 0 0 40px var(--pk-cyan); }
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes load {
+  0% { width: 0%; }
+  50% { width: 70%; }
+  100% { width: 100%; }
+}
+
+/* Responsive Ajustes */
+@media (max-width: 1024px) {
+  .pokedex-container {
+    height: 100vh;
+    border-radius: 0;
+    border: none;
+  }
+  .pokedex-body { 
+    flex-direction: column; 
+    padding: 10px;
+  }
+  .pokedex-sidebar { 
+    width: 100%; 
+    flex-direction: row; 
+    align-items: center; 
+    padding: 10px;
+    gap: 10px;
+  }
+  .side-nav { flex-direction: row; align-items: stretch;}
+  .hardware-vent, .barcode-dec { display: none; }
+  .screen-bezel { border-radius: 10px; padding: 10px; }
+  .header-title h1 { font-size: 18px; }
+  .sensor-main { width: 50px; height: 50px; }
+  .action-btn { margin-top: 0; flex-direction: row; }
+}
+
+// --- SPLASH SCREEN STYLES ---
+.splash-screen {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: #000;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: #fff;
+  font-family: 'Courier New', Courier, monospace;
+  animation: splashFadeOut 0.5s ease-out 4s forwards;
+  
+  .splash-content {
+    text-align: center;
+    animation: bootSequence 4s ease-out forwards;
+  }
+
+  .splash-title {
+    color: #4CAF50;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #4CAF50;
+    letter-spacing: 5px;
+    animation: glitch 1.5s infinite;
+  }
+
+  .splash-image {
+    width: 350px;
+    max-width: 90vw;
+    border-radius: 10px;
+    border: 3px solid #4CAF50;
+    box-shadow: 0 0 25px rgba(76, 175, 80, 0.4);
+    margin-bottom: 25px;
+    image-rendering: pixelated;
+    animation: pulseImage 2s infinite;
+  }
+
+  .splash-names {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    font-size: 1.3rem;
+    color: #ffeb3b;
+    margin-bottom: 30px;
+    font-weight: bold;
+    text-shadow: 0 0 8px #ffeb3b;
+    
+    span {
+      padding: 8px 15px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+    }
+  }
+
+  .splash-loading {
+    font-size: 1.1rem;
+    color: #aaa;
+    animation: blink 1s infinite;
+  }
+}
+
+@keyframes splashFadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes bootSequence {
+  0% { opacity: 0; transform: scale(0.9); }
+  10% { opacity: 1; transform: scale(1); }
+  90% { opacity: 1; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.1); filter: blur(5px); }
+}
+
+@keyframes pulseImage {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes glitch {
+  0% { transform: translate(0) }
+  20% { transform: translate(-2px, 2px) }
+  40% { transform: translate(-2px, -2px) }
+  60% { transform: translate(2px, 2px) }
+  80% { transform: translate(2px, -2px) }
+  100% { transform: translate(0) }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}

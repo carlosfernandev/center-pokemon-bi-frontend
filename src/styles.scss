@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,600;0,700;1,400&family=Share+Tech+Mono&display=swap');
+
+:root {
+  /* Pokédex Palette */
+  --pk-red: #E3350D;
+  --pk-dark-red: #8B0000;
+  --pk-yellow: #FFCB05;
+  --pk-blue: #2A75BB;
+  --pk-cyan: #00e5ff;
+  --pk-green: #00ff66;
+  --pk-black: #050505;
+  --pk-panel-bg: #1a1a1a;
+  --pk-screen-bg: #071221;
+  --bg-color: #050505;
+  
+  --font-hud: 'Share Tech Mono', monospace;
+  --font-main: 'Chakra Petch', sans-serif;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-color: #e0e0e0;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: #fff;
+  font-family: var(--font-main);
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.5s ease;
+}
